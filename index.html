@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#020408" />
+  <title>Crypto Clicker</title>
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-logo">💎</div>
+      <div class="header-title">CRYPTO CLICKER</div>
+    </div>
+    <div class="header-level" id="level">LVL 1</div>
+  </header>
+
+  <!-- ── Balance Bar ── -->
+  <div class="balance-bar">
+    <div class="balance-card primary">
+      <div class="balance-label">Coins</div>
+      <div class="balance-value" id="coins">0</div>
+      <div class="balance-sub" id="cps">0 /sec</div>
+    </div>
+    <div class="balance-card secondary">
+      <div class="balance-label">Per Click</div>
+      <div class="balance-value" id="per-click">1</div>
+      <div class="balance-sub" id="total-clicks">0 clicks</div>
+    </div>
+  </div>
+
+  <!-- ── Active Boosts ── -->
+  <div class="boosts-active" id="boosts-active"></div>
+
+  <!-- ══ PANEL: CLICK ══════════════════════════════════════════════════════ -->
+  <div id="panel-click" class="panel active">
+    <div id="click-arena" class="click-arena">
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-value" id="stat-cpc">1</div>
+          <div class="stat-label">Per Click</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-cps">0</div>
+          <div class="stat-label">Per Sec</div>
+        </div>
+      </div>
+
+      <!-- Click Button -->
+      <div class="click-wrapper">
+        <button class="click-btn" id="click-btn" aria-label="Click to earn coins">
+          <div class="click-ring"></div>
+          <div class="click-ring"></div>
+          <div class="click-face">
+            <span class="click-icon">💎</span>
+            <span class="click-label">TAP TO EARN</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- XP Bar -->
+      <div class="xp-bar-wrap">
+        <div class="xp-info">
+          <span>Experience</span>
+          <span id="xp-label">XP 0 / 100</span>
+        </div>
+        <div class="xp-bar">
+          <div class="xp-fill" id="xp-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ PANEL: UPGRADES ══════════════════════════════════════════════════ -->
+  <div id="panel-upgrade" class="panel">
+    <div class="panel-header">
+      <div class="panel-title">⚡ UPGRADES</div>
+      <div class="panel-badge" id="upgrades-count">7 items</div>
+    </div>
+    <div class="upgrade-grid" id="upgrade-list"></div>
+  </div>
+
+  <!-- ══ PANEL: SHOP ════════════════════════════════════════════════════== -->
+  <div id="panel-shop" class="panel">
+    <div class="panel-header">
+      <div class="panel-title">🛒 SHOP</div>
+      <div class="panel-badge">Telegram Stars ⭐</div>
+    </div>
+
+    <div class="shop-section-title">Premium Boosts</div>
+    <div class="shop-grid" id="shop-list"></div>
+
+    <div style="background: var(--bg-card); border: 1px solid var(--border-dim); border-radius: var(--radius-md); padding: 16px; margin-top: 8px;">
+      <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.6;">
+        🔒 <strong style="color: var(--text-primary)">Secure payments via Telegram Stars</strong><br>
+        Stars are Telegram's official currency. Tap any item to open the payment screen inside Telegram. After payment, your boost is activated instantly.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL: STATS ═══════════════════════════════════════════════════= -->
+  <div id="panel-stats" class="panel">
+    <div class="panel-header">
+      <div class="panel-title">📊 STATS</div>
+    </div>
+    <div id="stats-panel"></div>
+  </div>
+
+</div><!-- /#app -->
+
+<!-- ── Bottom Navigation ── -->
+<nav class="nav">
+  <button class="nav-btn active" data-panel="click">
+    <span class="nav-icon">💎</span>
+    <span class="nav-label">Click</span>
+  </button>
+  <button class="nav-btn" data-panel="upgrade">
+    <span class="nav-icon">⚡</span>
+    <span class="nav-label">Upgrade</span>
+  </button>
+  <button class="nav-btn" data-panel="shop">
+    <span class="nav-icon">🛒</span>
+    <span class="nav-label">Shop</span>
+  </button>
+  <button class="nav-btn" data-panel="stats">
+    <span class="nav-icon">📊</span>
+    <span class="nav-label">Stats</span>
+  </button>
+</nav>
+
+<!-- ── Toast notification ── -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
